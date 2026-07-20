@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Debris Tracking System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="stars"></div>
+<div class="stars stars2"></div>
+<div class="scanline"></div>
+
+<div class="app">
+  <header class="header">
+    <div class="header-badge">LIVE ORBITAL FEED</div>
+    <h1><span class="icon">🎯</span> SPACE DEBRIS TRACKING SYSTEM</h1>
+    <p class="subtitle">Real-Time Object Detection &amp; Threat Assessment <span class="tag">YOLOv5</span></p>
+  </header>
+
+  <div class="layout">
+    <main class="video-panel panel">
+      <div class="panel-header">
+        <span class="panel-title">📡 SENSOR FEED</span>
+        <span class="rec-dot" id="recDot"><i></i>REC</span>
+      </div>
+
+      <div class="video-frame">
+        <img id="videoFeed" src="" alt="Video feed inactive">
+        <div id="videoPlaceholder" class="video-placeholder">
+          <div class="placeholder-icon">🛰️</div>
+          <p>Detection inactive</p>
+          <span>Click "Start Detection" to begin scanning the sector</span>
+        </div>
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">▶</span> Start Detection
+        </button>
+        <button id="stopBtn" class="btn btn-secondary" disabled>
+          <span class="btn-icon">⏹</span> Stop Detection
+        </button>
+        <button id="captureBtn" class="btn btn-secondary" disabled>
+          <span class="btn-icon">📷</span> Capture Frame
+        </button>
+      </div>
+      <div id="captureMsg" class="capture-msg hidden"></div>
+    </main>
+
+    <aside class="status-panel">
+      <div class="threat-indicator" id="threatIndicator">
+        <div class="threat-left">
+          <span class="threat-dot safe"></span>
+          <div>
+            <div class="threat-label">THREAT LEVEL</div>
+            <span id="threatText">SAFE</span>
+          </div>
+        </div>
+        <div class="threat-ring"></div>
+      </div>
+
+      <div class="info-card panel">
+        <h3>📊 System Status</h3>
+        <div class="info-row"><span class="k">Device</span><span id="deviceInfo" class="v">—</span></div>
+        <div class="info-row"><span class="k">Model</span><span id="modelInfo" class="v">—</span></div>
+        <div class="info-row"><span class="k">Classes</span><span id="classesInfo" class="v">—</span></div>
+      </div>
+
+      <div class="info-card panel objects-card">
+        <h3>🛰️ Detected Objects <span id="objectCount" class="count-badge">0</span></h3>
+        <div id="objectList" class="object-list">
+          <p class="empty-hint">No objects detected yet.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
